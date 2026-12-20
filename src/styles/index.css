@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   GKR design tokens. Single source of truth: change here, not in JSX.
+   Theme: light cream surfaces, espresso text, gold-600 actions, bark (dark brown) top bar + footer.
+   Brand: Espresso #30251D · Ivory #EDE5D8 · Gold #B28A50 · Stone #A69A89
+   Contrast notes (WCAG AA):
+   - ivory / stone / gold text on espresso: pass.
+   - gold on ivory FAILS (2.6:1). Use gold-700 for text on light surfaces.
+------------------------------------------------------------------- */
+@theme {
+  --color-espresso-950: #1d1611;
+  --color-espresso-900: #261d16;
+  --color-espresso: #30251d;
+  --color-espresso-700: #433529;
+  --color-espresso-600: #574636;
+
+  --color-cream-50: #fbf8f2;
+  --color-cream: #f7f2ea;
+  --color-cream-200: #efe6d8;
+  --color-cream-300: #e3d5bf;
+  --color-bark: #4a3a2b;
+  --color-bark-900: #3b2e22;
+
+  --color-ivory-100: #f7f2ea;
+  --color-ivory: #ede5d8;
+  --color-ivory-300: #d9cfbf;
+
+  --color-gold-300: #cdaa74;
+  --color-gold: #b28a50;
+  --color-gold-600: #8f6d3a;
+  --color-gold-700: #7a5c2e;
+
+  --color-stone-300: #c6bdaf;
+  --color-stone: #a69a89;
+  --color-stone-600: #7e7364;
+
+  --color-error: #e8907f;
+
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-xl: clamp(3rem, 7.5vw, 6.75rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.015em;
+  --text-display-lg: clamp(2.5rem, 5.5vw, 4.5rem);
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-display-md: clamp(2rem, 3.8vw, 3.25rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-sm: clamp(1.5rem, 2.4vw, 2rem);
+  --text-display-sm--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-lead--line-height: 1.7;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream font-sans text-espresso antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-gold); color: var(--color-espresso-950); }
+
+  /* Never allow sideways scroll from animated / bleeding elements */
+  html, body { overflow-x: clip; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---- Shop pages: animation tokens ---- */
+@theme {
+  --animate-rise: rise 0.9s var(--ease-luxe) both;
+  --animate-pop: pop 0.45s var(--ease-luxe);
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* Dual-handle price slider: two range inputs stacked; only the thumbs take pointer events. */
+@layer components {
+  .dual-range { position: absolute; inset: 0; width: 100%; margin: 0; appearance: none; background: transparent; pointer-events: none; }
+  .dual-range::-webkit-slider-runnable-track { background: transparent; }
+  .dual-range::-moz-range-track { background: transparent; }
+  .dual-range::-webkit-slider-thumb {
+    appearance: none; pointer-events: auto; width: 1.125rem; height: 1.125rem; border-radius: 9999px;
+    background: var(--color-gold); border: 2px solid var(--color-ivory-100); box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+    cursor: grab; transition: transform 0.2s var(--ease-luxe);
+  }
+  .dual-range::-moz-range-thumb {
+    pointer-events: auto; width: 1.125rem; height: 1.125rem; border-radius: 9999px;
+    background: var(--color-gold); border: 2px solid var(--color-ivory-100); box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); cursor: grab;
+  }
+  .dual-range:hover::-webkit-slider-thumb { transform: scale(1.15); }
+  .dual-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-espresso); outline-offset: 2px; }
+  .dual-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-espresso); outline-offset: 2px; }
+}
+
+/* Error colour that passes contrast on cream surfaces (the original --color-error is for dark surfaces). */
+@theme {
+  --color-error-700: #b3402e;
+}
