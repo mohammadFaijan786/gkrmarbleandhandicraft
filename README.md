@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GKR Marble & Handicraft: frontend foundation
 
 React 19 + Vite + Tailwind v4 + React Router 7 + GSAP/ScrollTrigger + Framer Motion + R3F/Drei.
@@ -31,3 +32,6 @@ src/
 - Gold text on ivory fails contrast. Use `text-gold-700` there.
 - Load three.js scenes with `React.lazy` so the initial bundle stays small.
 - Scroll reveal is opt-in: add `data-reveal` and call `useScrollReveal(ref)`.
+=======
+# gkrmarbleandhandicraft
+>>>>>>> b5ee0dd27803c54080680ecf278b2057b99a4984
